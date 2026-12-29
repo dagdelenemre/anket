@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Çocukluk nostaljisi testi</title>
+<meta name="claude:search" content="Eğlenceli görünen altı soruluk bir nostalji testi. Telefonda doldurulur; cevaplar hiçbir yere gönderilmez ve kaydedilmez. Sonunda bir bilgi güvenliği farkındalık açıklaması gösterilir.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600..800&family=Public+Sans:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F4EFE4;color:#10243A;color-scheme:light;font:17px/1.5 'Public Sans',Arial,sans-serif}
+main{max-width:520px;margin:0 auto;padding:32px 20px 48px}
+h1{font:800 34px/1.1 Archivo,Arial,sans-serif;margin:0 0 8px}
+h2{font:700 24px/1.2 Archivo,Arial,sans-serif;margin:28px 0 8px}
+fieldset{border:0;padding:0;margin:28px 0 0}
+legend,.q{font-weight:700;font-size:19px;padding:0;margin-bottom:10px;display:block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts label{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;background:#FFFBF2;border:2px solid #10243A;border-radius:12px;cursor:pointer}
+.opts label:has(:checked){background:#FF8A3D}
+input[type=radio]{accent-color:#10243A;width:20px;height:20px;flex:none}
+input[type=text]{width:100%;min-height:52px;font:inherit;padding:8px 14px;border:2px solid #10243A;border-radius:12px;background:#FFFBF2;color:inherit}
+button{width:100%;min-height:56px;margin-top:32px;border:0;border-radius:12px;background:#10243A;color:#F4EFE4;font:700 18px 'Public Sans',Arial,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #1F5FA8;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<form id="anket" autocomplete="off">
+<h1>Çocukluk nostaljisi testi</h1>
+<p>Altı soru, bir dakika. Keyifli olsun.</p>
+<fieldset><label class="q" for="isim">İsim</label>
+<input type="text" id="isim" autocomplete="off"></fieldset>
+<fieldset><legend>Hangi takımı tutuyorsun?</legend><div class="opts">
+<label><input type="radio" name="t">Beşiktaş</label><label><input type="radio" name="t">Fenerbahçe</label>
+<label><input type="radio" name="t">Galatasaray</label><label><input type="radio" name="t">Samsunspor</label>
+<label><input type="radio" name="t">Trabzonspor</label><label><input type="radio" name="t">Başka / yok</label></div></fieldset>
+<fieldset><legend>Telefonun hangisi?</legend><div class="opts">
+<label><input type="radio" name="p">iPhone</label><label><input type="radio" name="p">Android</label></div></fieldset>
+<fieldset><legend>Çocukken en çok nerede oynardın?</legend><div class="opts">
+<label><input type="radio" name="c">Sokakta, mahallede</label><label><input type="radio" name="c">Sitenin bahçesinde</label>
+<label><input type="radio" name="c">Köyde, yazlıkta</label><label><input type="radio" name="c">Evde, bilgisayarda</label></div></fieldset>
+<fieldset><legend>İlk okulunun adında ne vardı?</legend><div class="opts">
+<label><input type="radio" name="o">Bir kişi adı</label><label><input type="radio" name="o">Bir semt ya da mahalle</label>
+<label><input type="radio" name="o">Bir sayı ya da yıl</label><label><input type="radio" name="o">Hatırlamıyorum</label></div></fieldset>
+<fieldset><legend>Yazları en çok nereye giderdin?</legend><div class="opts">
+<label><input type="radio" name="y">Memlekete, köye</label><label><input type="radio" name="y">Deniz kenarına, yazlığa</label>
+<label><input type="radio" name="y">Bir yere gitmezdim</label><label><input type="radio" name="y">Her yıl farklı yere</label></div></fieldset>
+<fieldset><label class="q" for="plaka">Hayalindeki arabanın plakasına ne yazardın?</label>
+<input type="text" id="plaka" autocomplete="off" placeholder="aklına ilk geleni yaz"></fieldset>
+<button type="submit">Sonucu gör</button>
+</form>
+<section id="son" hidden>
+<h1 tabindex="-1">Teşekkürler!</h1>
+<p>Devamı sunumda. Telefonunu bırakabilirsin.</p>
+<button type="button" id="ac">Açıklamayı gör (sunumdan sonra)</button>
+</section>
+<section id="aciklama" hidden>
+<h1 tabindex="-1">Bu bir farkındalık denemesiydi</h1>
+<p>Yazdığın hiçbir şey gönderilmedi ve kaydedilmedi. Cevapların bu ekrandan silindi.</p>
+<h2>Eğlenceli bir testti. İşte işin tuzağı:</h2>
+<p>Çocukken oynadığın yer, ilk okulun ve yazın gittiğin şehir — bunlar bankanın ve e-postanın “şifremi unuttum” ekranındaki güvenlik sorularıdır.</p>
+<p>Hayali plakan bile, insanların parolasında kullandığı kelime + sayı kalıbını ele verir.</p>
+<h2>Bir dahaki sefere</h2>
+<p>Eğlenceli testler çoğu zaman veri toplamak için yapılır. Doldurmadan önce “bu bilgi birinin işine yarar mı?” diye sor.</p>
+</section>
+</main>
+<script>
+{
+// Bu sayfa hiçbir cevabı okumaz, göndermez veya saklamaz.
+const $=i=>document.getElementById(i);
+const show=(from,to)=>{$(from).hidden=true;$(to).hidden=false;$(to).querySelector('h1').focus();scrollTo(0,0)};
+$('anket').addEventListener('submit',e=>{e.preventDefault();e.target.reset();show('anket','son')});
+$('ac').addEventListener('click',()=>show('son','aciklama'));
+}
+</script>
+</body>
+</html>
